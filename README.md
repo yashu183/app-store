@@ -3,13 +3,13 @@
 A small, static app store for my own apps, hosted on the Raspberry Pi. Visitors can read about each app, see its full version history and download the Android APKs. The site itself never mentions where it's hosted.
 
 No build step and no backend. It's plain HTML, CSS and JS that reads `public/apps.json`, served by nginx.
-The look follows [Expo's DESIGN.md](https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/expo): a white canvas, near-black ink, black buttons, Inter type, and a sky-blue wash behind the hero. Dark mode follows the system.
+The look follows [Expo's DESIGN.md](https://github.com/VoltAgent/awesome-design-md/tree/main/design-md/expo): a white canvas, near-black ink, black buttons, Inter type, and a sky-blue wash behind the hero. Light and dark themes: it follows the system until the visitor picks one with the switch in the top bar (remembered in the browser).
 
 ```
 public/
   index.html            page shell
   apps.json             ← the catalog: every app, its text and its releases
-  assets/               store.css, store.js, qrcode.js (MIT), fonts (Inter, JetBrains Mono)
+  assets/               store.css, store.js, theme.js, qrcode.js (MIT), fonts (Inter, JetBrains Mono)
   icons/                app icons
   apks/                 every APK ever released (git-ignored), plus <id>-latest.apk symlinks
   privacy/              privacy policies
@@ -46,7 +46,7 @@ scp public/apks/*.apk <pi>:/var/www/app-store/public/apks/
 ```
 
 and on the Pi run `/var/www/app-store/scripts/update.sh` to set up the `-latest` links.
-Point `apps.yashu.fun` at the Pi with HTTPS like your other subdomains (`sudo certbot --nginx -d apps.yashu.fun`, or a Cloudflare Tunnel entry to `http://localhost:80`).
+Point `apps.yashu.fun` at the Pi with HTTPS like your other subdomains (`sudo certbot --nginx -d apps.yashu.fun`, or a Cloudflare Tunnel entry to `http://localhost:8095`).
 
 ## Update the Pi
 
@@ -91,6 +91,7 @@ Shareable link to the newest build: `https://apps.yashu.fun/apks/spends-latest.a
 2. Add an entry to `apps` in `public/apps.json`. Copy the `spends` entry.
    - `kind`: `"apk"` (download). `"pwa"` also works for a web app: set `url`, plus `demo` and `source` if you have them.
    - `summary`: paragraphs. `features`: `{title, text}`. `permissions`: `{name, why}`. `install`: steps, which may use `<b>`.
+   - `screens` (optional): `{light, dark, caption}` per screenshot, files in `public/screens/<id>/`. `dark` is shown when the visitor's system is in dark mode. Convert phone PNGs with `cwebp -q 80 in.png -o out.webp`.
    - `signer`: SHA-256 of the signing certificate. Get it with `apksigner verify --print-certs app.apk`.
    - Leave `releases` as `[]` and add the first one with `scripts/release.py`.
 3. Order in `apps` is the order on the page.

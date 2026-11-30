@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spends privacy policy</title>
+<meta name="theme-color" content="#ffffff">
+<script src="/assets/theme.js"></script>
 <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
 <style>
 @font-face{font-family:"Inter";src:url("/assets/fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{--ink:#171717;--body:#60646c;--muted:#8b8d93;--line:#e6e7ea;--canvas:#fff;--soft:#f0f0f3;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--ink:#ededed;--body:#a1a4aa;--muted:#7c7f86;--line:#26262a;--canvas:#0b0b0c;--soft:#1f1f22;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--ink:#ededed;--body:#a1a4aa;--muted:#7c7f86;--line:#26262a;--canvas:#0b0b0c;--soft:#1f1f22;color-scheme:dark}}
+:root[data-theme=dark]{--ink:#ededed;--body:#a1a4aa;--muted:#7c7f86;--line:#26262a;--canvas:#0b0b0c;--soft:#1f1f22;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--canvas);color:var(--body);font:400 16px/1.65 "Inter",-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .bar{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--canvas) 85%,transparent);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}

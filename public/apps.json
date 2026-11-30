@@ -25,6 +25,14 @@
         "Spends reads your bank SMS alerts and payment-app notifications, sorts every spend into a category and shows it on a dashboard with a spend calendar.",
         "Everything stays on your phone. There is no server and no account. The only thing that leaves the phone is the optional backup file you choose to keep in Google Drive."
       ],
+      "screens": [
+        { "light": "screens/spends/home.webp", "dark": "screens/spends/home-dark.webp", "caption": "Home: this month against last, day by day" },
+        { "light": "screens/spends/calendar.webp", "dark": "screens/spends/calendar-dark.webp", "caption": "Calendar: a heatmap of daily spend and weekly totals" },
+        { "light": "screens/spends/activity.webp", "dark": "screens/spends/activity-dark.webp", "caption": "Activity: search and filter every payment" },
+        { "light": "screens/spends/stats.webp", "dark": "screens/spends/stats-dark.webp", "caption": "Stats: where the money went, by category" },
+        { "light": "screens/spends/category.webp", "dark": "screens/spends/category-dark.webp", "caption": "A category's trend over the months" },
+        { "light": "screens/spends/payees.webp", "dark": "screens/spends/payees-dark.webp", "caption": "Payees: the category each one gets" }
+      ],
       "features": [
         {
           "title": "Home",

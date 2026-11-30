@@ -2,3 +2,4 @@
 public/apks/*.apk
 .DS_Store
 __pycache__/
+!public/apks/README

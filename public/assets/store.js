@@ -208,6 +208,8 @@
 
         <div class="layout">
           <div>
+            ${screens(app)}
+
             ${isApk && r ? `
             <section class="block whatsnew">
               <div class="whatsnew-head">
@@ -249,6 +251,61 @@
 
     const qrTarget = view.querySelector("[data-qr]");
     if (qrTarget) drawQR(qrTarget, qrTarget.dataset.qr);
+  }
+
+  // Screenshots follow the site's theme (see theme.js). Tapping one opens it large.
+  const isDark = () => document.documentElement.dataset.theme === "dark";
+  const shotSrc = (s) => (isDark() && s.dark) || s.light;
+  function screens(app) {
+    const list = app.screens || [];
+    if (!list.length) return "";
+    return `
+      <section class="block" aria-label="Screenshots">
+        <div class="shots">${list.map((s, i) => `
+          <figure class="shot">
+            <button class="shot-open" data-shot="${i}" aria-label="Enlarge: ${esc(s.caption)}">
+              <img src="${esc(shotSrc(s))}" data-light="${esc(s.light)}" data-dark="${esc(s.dark || s.light)}" alt="${esc(s.caption)}" width="824" height="1830" loading="${i < 3 ? "eager" : "lazy"}" decoding="async">
+            </button>
+            <figcaption>${esc(s.caption)}</figcaption>
+          </figure>`).join("")}
+        </div>
+      </section>`;
+  }
+
+  let viewer = null;
+  function openShot(app, i) {
+    const list = app.screens;
+    if (!viewer) {
+      viewer = document.createElement("dialog");
+      viewer.className = "viewer";
+      viewer.innerHTML = `
+        <button class="viewer-close" data-viewer="close" aria-label="Close">×</button>
+        <button class="viewer-nav prev" data-viewer="-1" aria-label="Previous screenshot">‹</button>
+        <figure><img alt=""><figcaption></figcaption></figure>
+        <button class="viewer-nav next" data-viewer="1" aria-label="Next screenshot">›</button>`;
+      document.body.append(viewer);
+      viewer.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-viewer]");
+        if (b) b.dataset.viewer === "close" ? viewer.close() : viewer.show_(+b.dataset.viewer);
+        else if (e.target === viewer) viewer.close(); // backdrop
+      });
+      viewer.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") viewer.show_(1);
+        if (e.key === "ArrowLeft") viewer.show_(-1);
+      });
+    }
+    viewer.show_ = (step) => {
+      viewer.i = (viewer.i + step + viewer.list.length) % viewer.list.length;
+      const s = viewer.list[viewer.i];
+      const img = viewer.querySelector("img");
+      img.src = shotSrc(s);
+      img.alt = s.caption;
+      viewer.querySelector("figcaption").textContent = `${s.caption}  ·  ${viewer.i + 1} of ${viewer.list.length}`;
+    };
+    viewer.list = list;
+    viewer.i = i;
+    viewer.show_(0);
+    viewer.showModal();
   }
 
   function sidebar(app) {
@@ -400,6 +457,13 @@
       catch { toast("Couldn't copy. Select the text instead."); }
       return;
     }
+    const shot = e.target.closest("[data-shot]");
+    if (shot) {
+      const id = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+      const app = catalog.apps.find((a) => a.id === id);
+      if (app) openShot(app, +shot.dataset.shot);
+      return;
+    }
     const jump = e.target.closest("[data-scroll]");
     if (jump) {
       // keep the #/app route; just scroll to the section
@@ -410,6 +474,33 @@
     const dl = e.target.closest("[data-dl]");
     if (dl) toast(`Downloading ${dl.dataset.dl}…`);
   });
+
+  // ---------- Theme switch (System → Light → Dark) ----------
+  const themeIcons = {
+    system: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>',
+    light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+    dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>',
+  };
+  const themeNames = { system: "System", light: "Light", dark: "Dark" };
+  const nextTheme = { system: "light", light: "dark", dark: "system" };
+  const themeBtn = document.querySelector("[data-theme-toggle]");
+  function syncTheme() {
+    const pref = document.documentElement.dataset.themePref || "system";
+    if (themeBtn) {
+      themeBtn.innerHTML = themeIcons[pref];
+      themeBtn.setAttribute("aria-label", `Theme: ${themeNames[pref]}. Switch to ${themeNames[nextTheme[pref]]}`);
+      themeBtn.title = `Theme: ${themeNames[pref]}`;
+    }
+    view.querySelectorAll("img[data-dark]").forEach((img) => { img.src = isDark() ? img.dataset.dark : img.dataset.light; });
+    if (viewer && viewer.open) viewer.show_(0);
+  }
+  themeBtn?.addEventListener("click", () => {
+    const pref = nextTheme[document.documentElement.dataset.themePref || "system"];
+    window.setTheme(pref);
+    toast(pref === "system" ? "Theme follows your device" : `${themeNames[pref]} theme`);
+  });
+  window.addEventListener("themechange", syncTheme);
+  syncTheme();
 
   window.addEventListener("hashchange", route);
 
