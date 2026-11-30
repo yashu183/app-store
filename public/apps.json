@@ -1,0 +1,97 @@
+{
+  "store": {
+    "name": "Yashu Apps",
+    "url": "https://apps.yashu.fun",
+    "owner": "Yashwanth C",
+    "tagline": "Small, private apps I build for myself, free to use.",
+    "intro": "Everything here runs on your own phone. No ads, no accounts, no tracking.",
+    "portfolio": "https://yashu.fun",
+    "github": "https://github.com/yashu183"
+  },
+  "apps": [
+    {
+      "id": "spends",
+      "name": "Spends",
+      "tagline": "Track spending from bank SMS and payment notifications.",
+      "category": "Finance",
+      "kind": "apk",
+      "icon": "icons/spends.svg",
+      "accent": "#5266eb",
+      "package": "app.spends.tracker",
+      "minAndroid": "8.0",
+      "signer": "f681b8f7aef64f6297417c9992bca1518101404ba95827bca39a681ec2a137d6",
+      "privacy": "privacy/spends.html",
+      "summary": [
+        "Spends reads your bank SMS alerts and payment-app notifications, sorts every spend into a category and shows it on a dashboard with a spend calendar.",
+        "Everything stays on your phone. There is no server and no account. The only thing that leaves the phone is the optional backup file you choose to keep in Google Drive."
+      ],
+      "features": [
+        {
+          "title": "Home",
+          "text": "This month against last month, a daily bar chart, categories, which bank or app paid, and recent spends."
+        },
+        {
+          "title": "Calendar",
+          "text": "A heatmap of daily spend. Tap a day to see what went out, with weekly totals."
+        },
+        {
+          "title": "Activity",
+          "text": "Search, category chips and filters by type, bank and payment app."
+        },
+        {
+          "title": "Automatic capture",
+          "text": "Each new bank SMS is recorded the moment it arrives. PhonePe, Google Pay, Paytm, CRED and others are picked up from their notifications."
+        },
+        {
+          "title": "Smart categories",
+          "text": "Rules for Indian merchants and UPI, plus a payee map that remembers every choice you make."
+        },
+        {
+          "title": "Not counted in Spent",
+          "text": "Investments, lending and reimbursable work expenses are kept apart so your totals stay honest."
+        },
+        {
+          "title": "Backups",
+          "text": "Back up to Google Drive or the phone, with an optional nightly auto backup at 2 AM."
+        },
+        {
+          "title": "Themes",
+          "text": "Light, dark or follow the system."
+        }
+      ],
+      "permissions": [
+        {
+          "name": "Read SMS",
+          "why": "Reads bank alerts to record spends. OTPs, promos and messages from personal numbers are never saved."
+        },
+        {
+          "name": "Notification access",
+          "why": "Captures payments shown by payment apps. Only known payment apps are read."
+        },
+        {
+          "name": "Notifications",
+          "why": "Tells you when a new spend is recorded."
+        }
+      ],
+      "install": [
+        "Tap <b>Download APK</b> and open the file when it finishes.",
+        "If Android asks, allow <b>Install unknown apps</b> for your browser, then tap <b>Install</b>.",
+        "Open Spends, go to the <b>Add</b> tab and tap <b>Allow reading SMS</b>, then <b>Turn on notification access</b>.",
+        "If Android says <b>Restricted setting</b>: Settings → Apps → Spends → ⋮ → <b>Allow restricted settings</b>, then try again."
+      ],
+      "releases": [
+        {
+          "version": "1.0",
+          "versionCode": 1,
+          "date": "2026-11-30",
+          "file": "apks/spends-1.0.apk",
+          "size": 4665071,
+          "sha256": "b9f6b5a5f9506494298bc5e662b775d896bcfb17814ab37ffabc9ff21abdb4f2",
+          "notes": [
+            "First public release."
+          ]
+        }
+      ]
+    }
+  ]
+}

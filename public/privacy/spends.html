@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spends privacy policy</title>
+<link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
+<style>
+@font-face{font-family:"Inter";src:url("/assets/fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#171717;--body:#60646c;--muted:#8b8d93;--line:#e6e7ea;--canvas:#fff;--soft:#f0f0f3;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--ink:#ededed;--body:#a1a4aa;--muted:#7c7f86;--line:#26262a;--canvas:#0b0b0c;--soft:#1f1f22;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--body);font:400 16px/1.65 "Inter",-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.bar{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--canvas) 85%,transparent);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:720px;margin:0 auto;height:64px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.who{display:flex;align-items:center;gap:12px;min-width:0}
+.who img{width:32px;height:32px;border-radius:9px;flex:none}
+.who b{display:block;color:var(--ink);font-weight:600;font-size:15px;line-height:1.2}
+.who span{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+.close{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--soft);color:var(--ink);text-decoration:none;transition:background .15s,transform .15s}
+.close:hover{background:color-mix(in srgb,var(--ink) 14%,transparent);transform:rotate(90deg)}
+.close:focus-visible{outline:2px solid #0d74ce;outline-offset:2px}
+.close svg{width:18px;height:18px}
+main{max-width:720px;margin:0 auto;padding:40px 20px 80px}
+h1{color:var(--ink);font-size:clamp(30px,5vw,40px);line-height:1.1;letter-spacing:-.03em;font-weight:600;margin:0}
+.updated{display:inline-block;margin:12px 0 8px;padding:2px 10px;border-radius:999px;background:var(--soft);font-size:13px;color:var(--body)}
+h2{color:var(--ink);font-size:18px;font-weight:600;letter-spacing:-.2px;margin:36px 0 8px}
+p{margin:0 0 12px}
+@media (prefers-reduced-motion:reduce){.close{transition:none}.close:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <div class="who"><img src="/icons/spends.svg" alt=""><div><b>Privacy policy</b><span>Spends</span></div></div>
+  <a class="close" href="/#/spends" aria-label="Close and go back to Spends" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></a>
+</div></header>
+<main>
+<h1>Spends privacy policy</h1>
+<p class="updated">Last updated 30 November 2026</p>
+<h2>In short</h2>
+<p>Spends keeps track of your spending on your phone. It has no account, server, ads or analytics. The developer never receives your data and doesn’t sell or share it.</p>
+<h2>SMS</h2>
+<p>With your consent and Android’s SMS permission, Spends reads your SMS inbox (the last 6 months the first time) and new SMS as they arrive, including while it is closed, to find bank and payment alerts.</p>
+<p>It stores those alerts: the message text, amount, date, bank, the last digits of the account, and the payee. SMS from personal phone numbers and messages that aren’t about a payment are not saved.</p>
+<h2>Notifications</h2>
+<p>With your consent and Android’s notification access, Spends saves notifications that mention money from these payment apps only: PhonePe, Google Pay, Kiwi, Paytm, Amazon Pay (in the Amazon app), CRED, BHIM, Tata Neu, Super.money and Navi. This also happens while Spends is closed.</p>
+<p>They are used to record payments and show the app and payee. Ones that aren’t payments are discarded the next time Spends opens. Other apps’ notifications are not saved.</p>
+<h2>What you enter</h2>
+<p>Cash spends, categories, payee names, subcategories, pasted messages and your settings are stored with the rest of your data.</p>
+<h2>Backups and exports</h2>
+<p>A backup contains everything above, including the text of those alerts. With Auto backup on, one is written every night to Downloads/Spends on your phone, where you and apps you have given access to your files can read it.</p>
+<p>If you agree and choose a Google Drive file, backups go to that file through the Google Drive app instead, including automatically at night while Auto backup is on. Google’s privacy policy applies to files in Drive, and anyone you share that file or its folder with can read it.</p>
+<p>An Excel export is written only where you choose, when you ask for one. Spends is left out of Android’s automatic app backup.</p>
+<h2>Updates</h2>
+<p>If you installed Spends by downloading it from apps.yashu.fun, it checks that site for a newer version at most once a day, and when you tap Check now. It downloads the site’s public list of versions. Nothing about you or your spends is sent. As with any website, the site sees your IP address and that a request was made.</p>
+<p>You can switch this off in Add → Settings → Check for updates. Copies installed from Google Play never check; Play updates them.</p>
+<h2>Security</h2>
+<p>Data is kept in the app’s private storage, protected by Android. Backup and export files are not encrypted by Spends, so keep them somewhere private.</p>
+<h2>Keeping and deleting your data</h2>
+<p>Data stays until you delete it. You can delete a transaction in the app. Clearing the app’s storage or uninstalling it deletes everything the app holds. Backup and export files stay until you delete them from Downloads or Drive.</p>
+<p>To stop collection, switch off the SMS permission or notification access in Android’s settings. To stop nightly backups, switch off Auto backup.</p>
+<h2>Children</h2>
+<p>Spends is not directed at children under 13.</p>
+<h2>Contact</h2>
+<p>For privacy questions, contact the developer of Spends at the email address on its Google Play listing. Changes to this policy are published on this page with a new date.</p>
+</main>
+</body>
+</html>

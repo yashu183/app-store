@@ -1,0 +1,4 @@
+# APKs are release files, copied in by scripts/release.py. Keep them out of git.
+public/apks/*.apk
+.DS_Store
+__pycache__/
