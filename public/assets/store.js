@@ -1,5 +1,11 @@
-// Yashu Apps — renders apps.json. Routes: #/  ·  #/<app-id>  ·  #/install
+// Yashu Apps — renders apps.json. Routes: /  ·  /<app-id>  ·  /install
 (() => {
+  // Old links used #/<route>. Move them, and any trailing slash, to the clean path
+  // before anything below resolves a relative URL against the address.
+  if (location.hash.startsWith("#/")) history.replaceState(null, "", "/" + location.hash.slice(2).replace(/\/+$/, ""));
+  else if (location.pathname.length > 1 && location.pathname.endsWith("/")) history.replaceState(null, "", location.pathname.replace(/\/+$/, "") + location.hash);
+  const here = () => decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g, ""));
+
   const view = document.getElementById("view");
   let catalog = null;
 
@@ -34,7 +40,7 @@
   }
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   const latest = (app) => (app.releases && app.releases[0]) || null;
-  const abs = (path) => new URL(path, location.href.split("#")[0]).href;
+  const abs = (path) => new URL(path, location.origin + "/").href;
   const isAndroid = /Android/i.test(navigator.userAgent);
   const EXT = 'target="_blank" rel="noopener noreferrer"'; // external links open in a new tab
 
@@ -72,7 +78,7 @@
           <p class="lead rise rise-3">${esc(store.intro)}</p>
           <div class="cta rise rise-4">
             <a class="btn btn-primary" href="#apps">Browse apps</a>
-            <a class="btn btn-secondary" href="#/install">How to install an APK</a>
+            <a class="btn btn-secondary" href="/install">How to install an APK</a>
           </div>
           <div class="hero-stats rise rise-4">
             <div><b>${apps.length}</b><span>${apps.length === 1 ? "app" : "apps"}</span></div>
@@ -115,7 +121,7 @@
         <div class="card-top">
           <img class="icon" src="${esc(app.icon)}" alt="" width="64" height="64" loading="lazy">
           <div>
-            <h3><a href="#/${esc(app.id)}">${esc(app.name)}</a></h3>
+            <h3><a href="/${esc(app.id)}">${esc(app.name)}</a></h3>
             <div class="meta"><span>${esc(app.category)}</span>${kindLabel(app, true)}</div>
           </div>
         </div>
@@ -188,7 +194,7 @@
 
     view.innerHTML = `
       <div class="wrap" style="--accent:${esc(app.accent || "")}">
-        <a class="back" href="#/">${icons.back}All apps</a>
+        <a class="back" href="/">${icons.back}All apps</a>
         <section class="detail-hero">
           <div class="detail-top">
             <img class="icon icon-lg rise" src="${esc(app.icon)}" alt="${esc(app.name)} icon" width="96" height="96">
@@ -229,7 +235,7 @@
             ${app.install && app.install.length ? `
             <section class="block"><h2>${isApk ? "Install" : "Add to your home screen"}</h2>
               <ol class="howto">${app.install.map((s) => `<li><span>${rich(s)}</span></li>`).join("")}</ol>
-              ${isApk && !isAndroid ? `<p style="margin-top:16px;font-size:14px">On a computer? Scan the QR code with your Android phone, or see <a href="#/install">the full guide</a>.</p>` : ""}
+              ${isApk && !isAndroid ? `<p style="margin-top:16px;font-size:14px">On a computer? Scan the QR code with your Android phone, or see <a href="/install">the full guide</a>.</p>` : ""}
             </section>` : ""}
 
             ${app.permissions && app.permissions.length ? `
@@ -366,7 +372,7 @@
     document.title = `How to install · ${catalog.store.name}`;
     view.innerHTML = `
       <div class="wrap">
-        <a class="back" href="#/">${icons.back}All apps</a>
+        <a class="back" href="/">${icons.back}All apps</a>
         <section class="detail-hero" style="padding-bottom:24px">
           <span class="label">Guide</span>
           <h1 class="page-title">Installing an APK</h1>
@@ -398,7 +404,7 @@
             <div class="panel">
               <span class="label">Apps</span>
               <div style="display:grid;gap:12px;margin-top:12px">
-                ${catalog.apps.map((a) => `<a href="#/${esc(a.id)}" style="display:flex;gap:12px;align-items:center;color:var(--ink)"><img class="icon" style="width:40px;height:40px;border-radius:10px" src="${esc(a.icon)}" alt=""><span><b style="font-weight:600">${esc(a.name)}</b><br><span style="color:var(--muted);font-size:13px">${a.kind === "apk" ? "Android" : "Web app"}</span></span></a>`).join("")}
+                ${catalog.apps.map((a) => `<a href="/${esc(a.id)}" style="display:flex;gap:12px;align-items:center;color:var(--ink)"><img class="icon" style="width:40px;height:40px;border-radius:10px" src="${esc(a.icon)}" alt=""><span><b style="font-weight:600">${esc(a.name)}</b><br><span style="color:var(--muted);font-size:13px">${a.kind === "apk" ? "Android" : "Web app"}</span></span></a>`).join("")}
               </div>
             </div>
           </aside>
@@ -408,19 +414,15 @@
 
   function renderMissing() {
     document.title = `Not found · ${catalog ? catalog.store.name : "Yashu Apps"}`;
-    view.innerHTML = `<div class="wrap empty"><h1>No app here</h1><p>That link doesn't match any app on the shelf.</p><a class="btn btn-primary" href="#/">See all apps</a></div>`;
+    view.innerHTML = `<div class="wrap empty"><h1>No app here</h1><p>That link doesn't match any app on the shelf.</p><a class="btn btn-primary" href="/">See all apps</a></div>`;
   }
 
   // ---------- Router ----------
-  const pages = { "": "#/", install: "#/install" };
+  const pages = { "": "/", install: "/install" };
+  let shownPath = null;
   function route() {
-    const id = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
-    if (id === "apps") { // in-page anchor on home
-      if (!view.querySelector("#apps")) renderHome();
-      document.getElementById("apps").scrollIntoView();
-      return;
-    }
-    if (id === "history") return; // in-page anchor on an app page
+    shownPath = location.pathname;
+    const id = here();
     if (!id) { document.title = catalog.store.name; renderHome(); }
     else if (id === "install") renderInstall();
     else {
@@ -430,7 +432,15 @@
     document.querySelectorAll(".nav-links a").forEach((a) => {
       a.getAttribute("href") === pages[id] ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
     });
-    window.scrollTo(0, 0);
+    if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }
+
+  // Same-site page links (/, /install, /<app-id>) change the view without a reload.
+  // Files such as /privacy/spends.html or /apks/*.apk have a dot and load normally.
+  function go(path) {
+    if (path !== location.pathname) history.pushState(null, "", path);
+    route();
   }
 
   // ---------- Small interactions ----------
@@ -459,20 +469,26 @@
     }
     const shot = e.target.closest("[data-shot]");
     if (shot) {
-      const id = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
-      const app = catalog.apps.find((a) => a.id === id);
+      const app = catalog.apps.find((a) => a.id === here());
       if (app) openShot(app, +shot.dataset.shot);
       return;
     }
     const jump = e.target.closest("[data-scroll]");
     if (jump) {
-      // keep the #/app route; just scroll to the section
+      // stay on the app's page; just scroll to the section
       e.preventDefault();
       document.querySelector(jump.getAttribute("href")).scrollIntoView({ behavior: "smooth" });
       return;
     }
     const dl = e.target.closest("[data-dl]");
-    if (dl) toast(`Downloading ${dl.dataset.dl}…`);
+    if (dl) { toast(`Downloading ${dl.dataset.dl}…`); return; }
+    const link = e.target.closest("a[href^='/']");
+    if (link && catalog && !link.target && !link.hasAttribute("download") && !e.defaultPrevented
+        && e.button === 0 && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+        && /^\/[^/.]*$/.test(link.getAttribute("href"))) {
+      e.preventDefault();
+      go(link.getAttribute("href"));
+    }
   });
 
   // ---------- Theme switch (System → Light → Dark) ----------
@@ -502,9 +518,10 @@
   window.addEventListener("themechange", syncTheme);
   syncTheme();
 
-  window.addEventListener("hashchange", route);
+  // Back/forward. A jump to #apps on the same page also fires this; the browser scrolls for it.
+  window.addEventListener("popstate", () => { if (location.pathname !== shownPath) route(); });
 
-  fetch("apps.json", { cache: "no-cache" })
+  fetch("/apps.json", { cache: "no-cache" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((data) => { catalog = data; route(); })
     .catch(() => {
