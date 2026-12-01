@@ -26,12 +26,36 @@
         "Everything stays on your phone. There is no server and no account. The only thing that leaves the phone is the optional backup file you choose to keep in Google Drive."
       ],
       "screens": [
-        { "light": "screens/spends/home.webp", "dark": "screens/spends/home-dark.webp", "caption": "Home: this month against last, day by day" },
-        { "light": "screens/spends/calendar.webp", "dark": "screens/spends/calendar-dark.webp", "caption": "Calendar: a heatmap of daily spend and weekly totals" },
-        { "light": "screens/spends/activity.webp", "dark": "screens/spends/activity-dark.webp", "caption": "Activity: search and filter every payment" },
-        { "light": "screens/spends/stats.webp", "dark": "screens/spends/stats-dark.webp", "caption": "Stats: where the money went, by category" },
-        { "light": "screens/spends/category.webp", "dark": "screens/spends/category-dark.webp", "caption": "A category's trend over the months" },
-        { "light": "screens/spends/payees.webp", "dark": "screens/spends/payees-dark.webp", "caption": "Payees: the category each one gets" }
+        {
+          "light": "screens/spends/home.webp",
+          "dark": "screens/spends/home-dark.webp",
+          "caption": "Home: this month against last, day by day"
+        },
+        {
+          "light": "screens/spends/calendar.webp",
+          "dark": "screens/spends/calendar-dark.webp",
+          "caption": "Calendar: a heatmap of daily spend and weekly totals"
+        },
+        {
+          "light": "screens/spends/activity.webp",
+          "dark": "screens/spends/activity-dark.webp",
+          "caption": "Activity: search and filter every payment"
+        },
+        {
+          "light": "screens/spends/stats.webp",
+          "dark": "screens/spends/stats-dark.webp",
+          "caption": "Stats: where the money went, by category"
+        },
+        {
+          "light": "screens/spends/category.webp",
+          "dark": "screens/spends/category-dark.webp",
+          "caption": "A category's trend over the months"
+        },
+        {
+          "light": "screens/spends/payees.webp",
+          "dark": "screens/spends/payees-dark.webp",
+          "caption": "Payees: the category each one gets"
+        }
       ],
       "features": [
         {
@@ -88,6 +112,17 @@
         "If Android says <b>Restricted setting</b>: Settings → Apps → Spends → ⋮ → <b>Allow restricted settings</b>, then try again."
       ],
       "releases": [
+        {
+          "version": "1.1",
+          "versionCode": 2,
+          "date": "2026-12-01",
+          "file": "apks/spends-1.1.apk",
+          "size": 4677143,
+          "sha256": "7e4f34067bf7c629470253692b1c0988bf00f14bd04c74c47a3eba634eedbc3a",
+          "notes": [
+            "Version 1.1."
+          ]
+        },
         {
           "version": "1.0",
           "versionCode": 1,
