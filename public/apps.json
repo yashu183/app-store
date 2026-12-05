@@ -113,6 +113,20 @@
       ],
       "releases": [
         {
+          "version": "1.3",
+          "versionCode": 4,
+          "date": "2026-12-05",
+          "file": "apks/spends-1.3.apk",
+          "size": 4906939,
+          "sha256": "c71daaa623e4be52ded38b37c80d8b4e702421531d77b2ea8a4b7e942a67c62e",
+          "notes": [
+            "Linking a repayment to a spend now asks you to confirm.",
+            "Cash entries dated after a repayment now show up when linking.",
+            "Same-day cash entries are now suggested for repayments.",
+            "Friends card now shows only on Home."
+          ]
+        },
+        {
           "version": "1.2",
           "versionCode": 3,
           "date": "2026-12-05",
